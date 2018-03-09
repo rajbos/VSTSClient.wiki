@@ -28,3 +28,10 @@ E.g. when you run the list command, add these parameters to the command:
 |-pat|Add your personal access token|-pat=xyz1234|
 |-st|Add your base path to store the process template files|-st='C:\VSTSClient\'|
 
+### 3. Pass in the parameters once and store them
+Add the parameters from option 2 and add the parameter -sc to save the connection information to disk.
+The information is stored using [Windows Isolated Storage](https://docs.microsoft.com/en-us/dotnet/standard/io/isolated-storage?view=netframework-4.7.1).
+
+After that, you can ommit the parameter. The stored values will be used from then on.
+Now you can call the list function directly:
+`VSTSClient.ProcessTemplate.exe -l`
